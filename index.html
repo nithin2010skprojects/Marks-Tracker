@@ -181,6 +181,21 @@ async function loadAllFromCloud() {
     // Keep local data if offline
   }
 }
+  async function syncAllToCloud() {
+  try {
+    if (!data || typeof data !== "object") return;
+    const res = await fetch(DOUBT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data })
+    });
+    if (!res.ok) {
+      console.warn("Cloud sync failed with status:", res.status);
+    }
+  } catch (e) {
+    console.warn("Cloud sync error:", e);
+  }
+}
 // ===== 1. DATA: everything lives in one object =====
 // marks = list of {id, subject, test, date, score}; targets = {subject: number}
 let data = { marks: [], targets: {} };
@@ -193,9 +208,13 @@ data.tasks = data.tasks || [];  // {id, text, due, done}
 data.goal = data.goal || 0;     // weekly study-hours goal
 // Each account saves under its own key, so students never see each other’s data
 let user = null;
-function save() { try { localStorage.setItem("marksData" + (user ? ":" + user.email : ""), JSON.stringify(data)); } catch (e) {} cloudSave(); 
-                async function syncAllToCloud() {
-try {
+function getMarksStorageKey() {
+  return "marksData" + (typeof user !== "undefined" && user && user.email ? ":" + user.email : "");
+}
+
+async function syncAllToCloud() {
+  try {
+    if (!data || typeof data !== "object") return;
     await fetch(DOUBT_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -205,11 +224,19 @@ try {
     // Offline fallback: local save still works
   }
 }
+
+function save() {
+  try {
+    localStorage.setItem(getMarksStorageKey(), JSON.stringify(data));
+  } catch (e) {}
+  if (typeof cloudSave === "function") cloudSave();
+  syncAllToCloud();
 }
 
 const $ = id => document.getElementById(id);
 const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
 let lineChart, barChart;
+
 
 // ===== 2. ACTIONS: what happens when buttons are clicked =====
 $("addBtn").onclick = () => {
