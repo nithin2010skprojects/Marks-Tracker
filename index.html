@@ -166,17 +166,6 @@ canvas{max-width:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const DOUBT_API_URL = "https://bold-pond-1e57.kalpana1983selvakumar.workers.dev";
-async function syncAllToCloud() {
-try {
-    await fetch(DOUBT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data })
-    });
-  } catch (e) {
-    // Offline fallback: local save still works
-  }
-}
 
 async function loadAllFromCloud() {
   try {
@@ -204,7 +193,19 @@ data.tasks = data.tasks || [];  // {id, text, due, done}
 data.goal = data.goal || 0;     // weekly study-hours goal
 // Each account saves under its own key, so students never see each other’s data
 let user = null;
-function save() { try { localStorage.setItem("marksData" + (user ? ":" + user.email : ""), JSON.stringify(data)); } catch (e) {} cloudSave(); }
+function save() { try { localStorage.setItem("marksData" + (user ? ":" + user.email : ""), JSON.stringify(data)); } catch (e) {} cloudSave(); 
+                async function syncAllToCloud() {
+try {
+    await fetch(DOUBT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data })
+    });
+  } catch (e) {
+    // Offline fallback: local save still works
+  }
+}
+}
 
 const $ = id => document.getElementById(id);
 const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
