@@ -135,13 +135,24 @@ canvas{max-width:100%}
 <div class="tab" id="tab-files"><section><h2>My files</h2><p class="sub" id="fNote" style="margin:0 0 10px"></p>
 <div class="row"><input id="fSub" placeholder="Subject" list="subjList"><input id="fFile" type="file" multiple><button id="fBtn">Upload</button></div>
 <input id="fSearch" placeholder="Search files" style="width:100%;margin-top:10px"><div id="fList" style="margin-top:12px"></div></section></div>
-<div class="tab" id="tab-doubt"><section><h2>Ask a doubt</h2><p class="sub" id="dNote" style="margin:0 0 10px"></p>
-<div class="row"><input id="dKey" type="password" placeholder="Gemini API key (saved on this device)"><button type="button" id="dSaveKey">Save key</button></div>
-<div class="row" style="margin-top:8px"><input id="dSub" placeholder="Subject (e.g. Physics, Maths)" list="subjList"></div>
-<textarea id="dQ" rows="3" placeholder="Type your question or doubt" style="width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea>
-<div class="row" style="margin-top:8px;align-items:center"><button type="button" id="dAsk">Ask Gemini</button><a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:var(--accent);font-family:system-ui,sans-serif">Open Gemini</a></div>
-<p id="dOut" style="white-space:pre-wrap;margin:12px 0 0"></p></section>
-<section><h2>My past doubts</h2><div id="dList"></div></section></div>
+<div class="tab" id="tab-doubt">
+  <section>
+    <h2>Ask a doubt</h2>
+    <p class="sub" style="margin:0 0 10px">Ask any subject doubt—powered by AI tutor.</p>
+    <div class="row">
+      <input id="dSub" placeholder="Subject (e.g. Physics, Maths)" list="subjList">
+    </div>
+    <textarea id="dQ" rows="3" placeholder="Type your question or doubt" style="width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea>
+    <div class="row" style="margin-top:8px;align-items:center">
+      <button type="button" id="dAsk">Ask Tutor</button>
+    </div>
+    <p id="dOut" style="white-space:pre-wrap;margin:12px 0 0"></p>
+  </section>
+  <section>
+    <h2>My past doubts</h2>
+    <div id="dList"></div>
+  </section>
+</div>
 <div class="tab" id="tab-me"><section><h2>More Than Marks. This Is Me.</h2><div id="meCard"></div></section>
 <section><h2>Customise my identity</h2><div class="row"><input id="meName" placeholder="Name"><input id="meCls" placeholder="Class (e.g. XI)"><input id="meMotto" placeholder="Personal motto"><input id="meInt" placeholder="Interests (Physics, Art)"></div>
 <div class="row" style="margin-top:8px"><select id="meAva"></select><select id="meSkin"></select><label style="font-family:system-ui,sans-serif;font-size:.9rem"><input id="meShow" type="checkbox" style="width:auto"> Show my average on the card</label></div></section>
@@ -770,58 +781,29 @@ function drawFiles() {
     `<div class='row' style='align-items:center;margin-bottom:6px'><a href='${esc(f.url)}' target='_blank' rel='noopener' style='flex:1 1 160px;color:var(--accent)'>${esc(f.name)}</a><small>${(f.size / 1024).toFixed(0)} KB, ${f.date}</small><button class='x' data-id='${esc(f.id)}' onclick='delFile(this.dataset.id)'>Delete</button></div>`).join('')).join('') : `<p class='empty'>No files yet.</p>`;
 }
 
-// ===== 20. DOUBTS: Gemini API tutor =====
-const GEMINI_KEY_STORAGE = "marksGeminiApiKey";
-function getGeminiKey() {
-  try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ""; } catch (e) { return ""; }
-}
-function setGeminiKey(k) {
-  try { localStorage.setItem(GEMINI_KEY_STORAGE, k.trim()); } catch (e) {}
-}
-
-$("dSaveKey").onclick = () => {
-  const k = $("dKey").value.trim();
-  if (!k) { alert("Paste your Gemini API key first."); return; }
-  setGeminiKey(k);
-  $("dKey").value = "";
-  $("dOut").textContent = "API key saved on this device.";
-};
+// ===== 20. DOUBTS: Shared backend AI tutor =====
+const DOUBT_API_URL = "https://YOUR_WORKER_URL.workers.dev";
 
 $("dAsk").onclick = async () => {
   const q = $("dQ").value.trim();
   const sub = $("dSub").value.trim() || "General";
-  const apiKey = $("dKey").value.trim() || getGeminiKey();
 
   if (!q) { alert("Type your doubt first."); return; }
-  if (!apiKey) { alert("Enter and save your Gemini API key first."); return; }
 
   $("dAsk").disabled = true;
   $("dOut").textContent = "Thinking...";
 
-  const prompt =
-    "You are a patient, friendly tutor helping a school student. " +
-    "Subject: " + sub + ". " +
-    "Explain step by step in simple words, give one small example, and end with a one line summary. " +
-    "Student question: " + q;
-
   try {
-    const res = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
-      encodeURIComponent(apiKey),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }]
-        })
-      }
-    );
+    const res = await fetch(DOUBT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject: sub, question: q })
+    });
     const json = await res.json();
     if (!res.ok) {
-      throw new Error((json.error && json.error.message) || ("HTTP " + res.status));
+      throw new Error(json.error || ("HTTP " + res.status));
     }
-    const parts = (((json.candidates || [])[0] || {}).content || {}).parts || [];
-    const answer = parts.map(p => p.text || "").join("").trim() || "No answer returned.";
+    const answer = (json.answer || "").trim() || "No answer returned.";
 
     data.doubts.unshift({ id: Date.now(), subject: sub, q, a: answer, date: dayKey(new Date()) });
     data.doubts = data.doubts.slice(0, 50);
@@ -830,7 +812,7 @@ $("dAsk").onclick = async () => {
     save();
     drawDoubts();
   } catch (e) {
-    $("dOut").textContent = "Could not get an answer: " + (e.message || "please check your API key and connection.");
+    $("dOut").textContent = "Could not get an answer: " + (e.message || "check connection.");
   }
   $("dAsk").disabled = false;
 };
@@ -842,10 +824,6 @@ function delDoubt(id) {
 }
 
 function drawDoubts() {
-  const hasKey = !!getGeminiKey();
-  $("dNote").textContent = hasKey
-    ? "Gemini API key saved on this device. Ask any doubt below."
-    : "Paste your Gemini API key once to use the AI tutor here.";
   $("dList").innerHTML = data.doubts.length
     ? data.doubts.map(d =>
         `<div style='border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px'>` +
