@@ -76,28 +76,29 @@ canvas{max-width:100%}
 <button id="tBtn">Save target</button>
 </div>
 </section>
-
 </div>
+
 <div class="tab" id="tab-overview">
 <section><h2>Overview</h2><div class="cards" id="cards"></div></section>
 <section><h2>Progress over time</h2><canvas id="lineChart" height="220"></canvas></section>
 <section><h2>Average vs target</h2><canvas id="barChart" height="220"></canvas></section>
 </div>
+
 <div class="tab" id="tab-subjects">
 <section><h2>Subjects and targets</h2><div class="scroll" id="table"></div></section>
 <section><h2>Subject view</h2>
 <div class="row"><select id="vSubject"></select></div>
 <div class="cards" id="vCards" style="margin:12px 0"></div>
 <canvas id="subjChart" height="220"></canvas></section>
-
 </div>
+
 <div class="tab" id="tab-study">
 <section><h2>Study time</h2>
 <div class="row"><select id="sSubject"></select><input id="sHours" type="number" min="0" step="0.5" placeholder="Hours studied"><input id="sDate" type="date"><button id="sBtn">Log study</button></div>
 <p class="sub" id="sInfo" style="margin:10px 0"></p>
 <canvas id="studyChart" height="200"></canvas></section>
-
 </div>
+
 <div class="tab" id="tab-plan">
 <section><h2>Weekly study goal</h2>
 <div class="row"><input id="gHours" type="number" min="1" placeholder="Hours per week"><button id="gBtn">Set goal</button></div>
@@ -110,7 +111,9 @@ canvas{max-width:100%}
 <div class="row"><input id="kText" placeholder="Task (e.g. Revise chapter 4)"><input id="kDue" type="date"><button id="kBtn">Add task</button></div>
 <div id="taskList" style="margin-top:10px"></div></section>
 </div>
+
 <div class="tab" id="tab-boost"><div id="boostBox"></div></div>
+
 <div class="tab" id="tab-tools">
 <section><h2>Account</h2><p class="sub" id="acctInfo" style="margin:0"></p><p class="sub" id="syncInfo" style="margin:6px 0 0"></p></section>
 <section><h2>Backup and restore</h2>
@@ -120,10 +123,12 @@ canvas{max-width:100%}
 <section><h2>Report card</h2><button id="pdfBtn">Print or save as PDF</button>
 <div id="report" style="margin-top:12px"></div></section>
 </div>
+
 <div class="tab" id="tab-mantra"><section><h2>Mantras and quotes</h2>
 <div class="row"><select id="mCat"></select><select id="mItem"></select></div>
 <div class="row" style="margin-top:8px"><select id="mVoice"></select><button id="mPlay">Play aloud</button><button id="mStop" class="x">Stop</button></div>
 <p id="mText" style="font-size:1.2rem;margin:14px 0 0"></p><p class="sub" id="mSrc"></p></section></div>
+
 <div class="tab" id="tab-notes"><section>
 <div class="row" style="align-items:center"><input id="nSearch" placeholder="Search all notes"><button id="nBack" style="display:none">All subjects</button></div>
 <div class="row" id="nNewRow" style="margin-top:8px"><input id="nNew" placeholder="New subject name"><button id="nNewBtn">Add subject</button></div>
@@ -132,9 +137,11 @@ canvas{max-width:100%}
 <input id="nTitle" placeholder="Title" style="width:100%;margin-bottom:8px">
 <textarea id="nText" rows="4" placeholder="Write your note" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea>
 <div class="row" style="margin-top:8px"><input id="nFile" type="file" accept="image/*" multiple><button id="nSave">Save note</button><button id="nPrint">Print notes</button><button id="nDl">Download text</button></div></section></div>
+
 <div class="tab" id="tab-files"><section><h2>My files</h2><p class="sub" id="fNote" style="margin:0 0 10px"></p>
 <div class="row"><input id="fSub" placeholder="Subject" list="subjList"><input id="fFile" type="file" multiple><button id="fBtn">Upload</button></div>
 <input id="fSearch" placeholder="Search files" style="width:100%;margin-top:10px"><div id="fList" style="margin-top:12px"></div></section></div>
+
 <div class="tab" id="tab-doubt">
   <section>
     <h2>Ask a doubt</h2>
@@ -153,14 +160,17 @@ canvas{max-width:100%}
     <div id="dList"></div>
   </section>
 </div>
+
 <div class="tab" id="tab-me"><section><h2>More Than Marks. This Is Me.</h2><div id="meCard"></div></section>
 <section><h2>Customise my identity</h2><div class="row"><input id="meName" placeholder="Name"><input id="meCls" placeholder="Class (e.g. XI)"><input id="meMotto" placeholder="Personal motto"><input id="meInt" placeholder="Interests (Physics, Art)"></div>
 <div class="row" style="margin-top:8px"><select id="meAva"></select><select id="meSkin"></select><label style="font-family:system-ui,sans-serif;font-size:.9rem"><input id="meShow" type="checkbox" style="width:auto"> Show my average on the card</label></div></section>
 <section><h2>My academic universe</h2><div id="universe"></div>
 <div class="row" style="margin-top:8px"><input id="skName" placeholder="Skill (e.g. Coding)"><input id="skProof" placeholder="Proof (project, certificate)"><button id="skBtn">Add star</button></div><div id="skList" style="margin-top:8px"></div></section></div>
+
 <div class="tab" id="tab-marks">
 <section><h2>All marks</h2><div class="scroll" id="list"></div></section>
 </div>
+
 <div class="tab" id="tab-calendar">
 <section>
 <h2>Academic calendar</h2>
@@ -179,6 +189,7 @@ canvas{max-width:100%}
 <div id="calEvents" style="margin-top:12px"></div>
 </section>
 </div>
+
 <div class="tab" id="tab-flashcards">
 <section>
 <h2>Create a flashcard</h2>
@@ -216,15 +227,18 @@ async function loadAllFromCloud() {
     const json = await res.json();
     if (res.ok && json.data && typeof json.data === "object") {
       data = json.data;
+      fillDefaults();
       localStorage.setItem("marksTrackerData", JSON.stringify(data));
       if (typeof renderAll === "function") renderAll();
+      if (typeof render === "function") render();
       if (typeof drawDoubts === "function") drawDoubts();
     }
   } catch (e) {
     // Keep local data if offline
   }
 }
-  async function syncAllToCloud() {
+
+async function syncAllToCloud() {
   try {
     if (!data || typeof data !== "object") return;
     const res = await fetch(DOUBT_API_URL, {
@@ -239,33 +253,20 @@ async function loadAllFromCloud() {
     console.warn("Cloud sync error:", e);
   }
 }
-// ===== 1. DATA: everything lives in one object =====
-// marks = list of {id, subject, test, date, score}; targets = {subject: number}
-let data = { marks: [], targets: {} };
 
-// Load saved data from the browser (try/catch because storage can fail)
+// ===== 1. DATA: everything lives in one object =====
+let data = { marks: [], targets: {} };
 try { const s = localStorage.getItem("marksData"); if (s) data = JSON.parse(s); } catch (e) {}
 data.study = data.study || [];
-data.exams = data.exams || [];  // {id, subject, date}
-data.tasks = data.tasks || [];  // {id, text, due, done}
-data.goal = data.goal || 0;     // weekly study-hours goal
-// Each account saves under its own key, so students never see each other’s data
+data.exams = data.exams || [];
+data.tasks = data.tasks || [];
+data.goal = data.goal || 0;
+data.events = data.events || [];
+data.flashcards = data.flashcards || [];
+
 let user = null;
 function getMarksStorageKey() {
   return "marksData" + (typeof user !== "undefined" && user && user.email ? ":" + user.email : "");
-}
-
-async function syncAllToCloud() {
-  try {
-    if (!data || typeof data !== "object") return;
-    await fetch(DOUBT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data })
-    });
-  } catch (e) {
-    // Offline fallback: local save still works
-  }
 }
 
 function save() {
@@ -280,13 +281,12 @@ const $ = id => document.getElementById(id);
 const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
 let lineChart, barChart;
 
-
 // ===== 2. ACTIONS: what happens when buttons are clicked =====
 $("addBtn").onclick = () => {
   const subject = $("subject").value.trim();
   const raw = parseFloat($("score").value), max = parseFloat($("outOf").value);
   if (!subject || isNaN(raw) || isNaN(max) || max <= 0 || raw < 0 || raw > max) { alert("Enter a subject, your marks and the total (marks cannot be above the total)."); return; }
-  const score = raw / max * 100; // everything is converted to a percentage
+  const score = raw / max * 100;
   data.marks.push({
     id: Date.now(), subject,
     test: $("test").value.trim() || "Test",
@@ -312,8 +312,6 @@ function subjectStats() {
   return names.map(name => {
     const scores = data.marks.filter(m => m.subject === name).map(m => m.score);
     const a = avg(scores), t = data.targets[name];
-    // Needed on the next test so the new average equals the target:
-    // (sum + x) / (n + 1) = target  ->  x = target * (n + 1) - sum
     const need = t != null ? t * (scores.length + 1) - scores.reduce((x, y) => x + y, 0) : null;
     return { name, avg: a, target: t, n: scores.length, need };
   });
@@ -328,7 +326,10 @@ function render() {
   if (!st.length) {
     $("cards").innerHTML = '<p class="empty">No marks yet. Add your first one above.</p>';
     $("table").innerHTML = $("list").innerHTML = '<p class="empty">Nothing to show yet.</p>';
-    drawCharts(st); return;
+    drawCharts(st);
+    if (typeof renderCalendar === "function") renderCalendar();
+    if (typeof renderFlashcards === "function") renderFlashcards();
+    return;
   }
 
   const sorted = [...st].sort((a, b) => b.avg - a.avg);
@@ -354,6 +355,8 @@ function render() {
       <td><button class="x" onclick="del(${m.id})" aria-label="Delete">Delete</button></td></tr>`).join("") + `</table>`;
 
   drawCharts(st);
+  if (typeof renderCalendar === "function") renderCalendar();
+  if (typeof renderFlashcards === "function") renderFlashcards();
 }
 
 function drawCharts(st) {
@@ -366,7 +369,6 @@ function drawCharts(st) {
   if (lineChart) lineChart.destroy();
   if (barChart) barChart.destroy();
 
-  // Line chart: one line per subject, x-axis = all dates in order
   const dates = [...new Set(data.marks.map(m => m.date))].sort();
   lineChart = new Chart($("lineChart"), {
     type: "line",
@@ -377,7 +379,6 @@ function drawCharts(st) {
     options: { scales, plugins: { legend: { labels: { color: ink } } } }
   });
 
-  // Bar chart: average next to target for each subject
   barChart = new Chart($("barChart"), {
     type: "bar",
     data: { labels: st.map(s => s.name), datasets: [
@@ -399,7 +400,6 @@ $("sBtn").onclick = () => {
 };
 $("vSubject").onchange = () => drawSubject(subjectStats());
 
-// Fill a dropdown but keep the current choice selected
 function fill(id, names) {
   const el = $(id), cur = el.value;
   el.innerHTML = names.map(n => `<option>${n}</option>`).join("");
@@ -434,7 +434,6 @@ function drawSubject(st) {
      <div class="card"><b>${hrs}h</b><span>Study time logged</span></div>
      ${(p => p ? `<div class="card"><b>${p.next.toFixed(0)}%</b><span>Predicted next test (${sc.length < 4 ? "low" : "good"} confidence)</span></div><div class="card"><b>${p.final.toFixed(1)}%</b><span>Predicted average ${p.slope >= 0 ? "(improving)" : "(slipping)"}</span></div>` : '<div class="card"><b>-</b><span>Predictor needs 2+ tests</span></div>')(predict(s.name))}`;
 
-  // Subject chart: this subject’s scores test by test, plus a dashed target line
   subjChart = new Chart($("subjChart"), {
     type: "line",
     data: { labels: ms.map(m => m.test + " (" + m.date.slice(5) + ")"), datasets: [
@@ -444,7 +443,6 @@ function drawSubject(st) {
     options: { scales, plugins: { legend: { labels: { color: ink } } } }
   });
 
-  // Study chart: total hours for every subject
   const total = n => data.study.filter(x => x.subject === n).reduce((a, b) => a + b.hours, 0);
   const all = data.study.reduce((a, b) => a + b.hours, 0);
   $("sInfo").textContent = all ? `${all} hours logged in total across ${data.study.length} sessions.` : "No study sessions logged yet.";
@@ -475,25 +473,21 @@ function delExam(id) { data.exams = data.exams.filter(e => e.id !== id); save();
 function toggleTask(id) { const t = data.tasks.find(x => x.id === id); t.done = !t.done; save(); render(); }
 function delTask(id) { data.tasks = data.tasks.filter(x => x.id !== id); save(); render(); }
 
-// Days from today to a date (negative = in the past)
 const daysLeft = d => Math.ceil((new Date(d + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
 
 function drawPlan(st) {
-  // Weekly goal: add up study hours logged in the last 7 days
   const week = data.study.filter(x => daysLeft(x.date) > -7 && daysLeft(x.date) <= 0).reduce((a, b) => a + b.hours, 0);
   if (data.goal) {
     const p = Math.min(100, week / data.goal * 100);
     $("goalBox").innerHTML = `<div style="background:var(--line);border-radius:8px;height:12px"><div style="width:${p}%;background:var(--accent);height:12px;border-radius:8px"></div></div><p class="sub" style="margin:6px 0 0">${week}h of ${data.goal}h this week (${p.toFixed(0)}%)</p>`;
   } else $("goalBox").innerHTML = '<p class="empty">Set a weekly goal to track your progress.</p>';
 
-  // Exam countdown, soonest first
   const ex = [...data.exams].sort((a, b) => a.date.localeCompare(b.date));
   $("examList").innerHTML = ex.length ? `<table><tr><th>Subject</th><th>Date</th><th>Days left</th><th></th></tr>` +
     ex.map(e => { const d = daysLeft(e.date);
       return `<tr><td>${e.subject}</td><td>${e.date}</td><td class="${!e.done && d >= 0 && d <= 7 ? "bad" : "good"}">${e.done ? "Completed" : d < 0 ? "Past" : d === 0 ? "Today" : d}</td><td><button class="x" onclick="doneExam(${e.id})">${e.done ? "Undo" : "Complete"}</button><button class="x" onclick="delExam(${e.id})">Delete</button></td></tr>`; }).join("") + "</table>"
     : '<p class="empty">No exams added yet.</p>';
 
-  // Priority = how far below target + how close the exam is. Higher = study it first.
   const rows = st.map(s => {
     const next = data.exams.filter(e => !e.done).map(e => ({ d: daysLeft(e.date), subject: e.subject })).filter(e => e.subject.toLowerCase() === s.name.toLowerCase() && e.d >= 0).sort((a, b) => a.d - b.d)[0];
     const below = s.target != null ? Math.max(0, s.target - s.avg) : 0;
@@ -508,7 +502,6 @@ function drawPlan(st) {
       return `<tr><td>${i + 1}</td><td>${r.name}</td><td>${why}</td><td>${(sh * 100).toFixed(0)}%${data.goal ? " (" + (sh * data.goal).toFixed(1) + "h)" : ""}</td></tr>`;
     }).join("") + "</table>" : '<p class="empty">Add marks to get a study suggestion.</p>';
 
-  // To-do list: unfinished tasks first, then by due date
   const tk = [...data.tasks].sort((a, b) => a.done - b.done || (a.due || "9").localeCompare(b.due || "9"));
   $("taskList").innerHTML = tk.length ? tk.map(t => `<div class="row" style="align-items:center;margin-bottom:6px">
     <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" style="flex:0 0 22px;width:22px;height:22px">
@@ -516,18 +509,18 @@ function drawPlan(st) {
     <button class="x" onclick="delTask(${t.id})">Delete</button></div>`).join("") : '<p class="empty">No tasks yet.</p>';
 }
 
-// ===== 8. GRADE PREDICTOR: straight-line trend through your scores =====
+// ===== 8. GRADE PREDICTOR =====
 function predict(name) {
   const y = data.marks.filter(m => m.subject === name).sort((a, b) => a.date.localeCompare(b.date)).map(m => m.score);
   const n = y.length; if (n < 2) return null;
   const xm = (n - 1) / 2, ym = avg(y); let num = 0, den = 0;
   y.forEach((v, i) => { num += (i - xm) * (v - ym); den += (i - xm) ** 2; });
-  const slope = num / den;                                   // points gained per test
-  const next = Math.max(0, Math.min(100, ym + slope * (n - xm))); // line extended one test ahead
+  const slope = num / den;
+  const next = Math.max(0, Math.min(100, ym + slope * (n - xm)));
   return { slope, next, final: (y.reduce((a, b) => a + b, 0) + next) / (n + 1) };
 }
 
-// ===== 9. MOTIVATION: quote, streak, badges =====
+// ===== 9. MOTIVATION =====
 const QUOTES = ["Small steps every day beat big pushes once a month.", "You don’t need to be perfect, just consistent.", "Every hour you study is a gift to your future self.", "Mistakes are proof that you are trying.", "Focus on progress, not on being perfect.", "The best time to start was yesterday. The next best time is now.", "One chapter at a time is still a whole book.", "Your target is closer than it looks.", "Discipline means choosing what you want most over what you want now.", "Tired? Rest, then continue. Do not quit.", "A low mark is a map that shows where to improve.", "Be proud of how far you have come."];
 const dayKey = d => d.toISOString().slice(0, 10);
 function streaks() {
@@ -559,7 +552,7 @@ function drawBoost(st) {
     <section><h2>Badges (${bs.filter(b => b[1]).length} of ${bs.length})</h2>${bs.map(b => `<span class="chip ${b[1] ? "on" : "off"}">${b[1] ? "✓ " : "○ "}${b[0]}</span>`).join("")}</section>`;
 }
 
-// ===== 10. TOOLS: account, backup, report card =====
+// ===== 10. TOOLS =====
 function drawTools(st) {
   $("acctInfo").textContent = user ? `Signed in as ${user.name} (${cloud ? "cloud account, synced" : user.email})` : "";
   const hrs = data.study.reduce((a, b) => a + b.hours, 0), sk = streaks(), bs = badgesOf(st);
@@ -570,7 +563,7 @@ function drawTools(st) {
     st.map(s => { const p = predict(s.name); return `<tr><td>${s.name}</td><td>${s.n}</td><td>${s.avg.toFixed(1)}%</td><td>${s.target ?? "-"}</td><td>${p ? p.next.toFixed(0) + "%" : "-"}</td></tr>`; }).join("") + `</table>` +
     (up.length ? `<p><b>Upcoming exams:</b> ${up.map(e => e.subject + " (" + e.date + ")").join(", ")}</p>` : "") : '<p class="empty">Add marks to build your report.</p>');
 }
-$("pdfBtn").onclick = () => window.print(); // in the print dialog, choose “Save as PDF”
+$("pdfBtn").onclick = () => window.print();
 
 $("bkBtn").onclick = () => {
   const txt = JSON.stringify(data, null, 2); $("bkText").value = txt;
@@ -583,11 +576,10 @@ function restore(t) {
 $("rsFile").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(restore); };
 $("rsBtn").onclick = () => restore($("bkText").value);
 
-// ===== 11. ACCOUNTS (stored in this browser, no server) =====
-const fresh = () => ({ marks: [], targets: {}, study: [], exams: [], tasks: [], goal: 0, notes: [], me: {}, files: [], doubts: [] });
-function fillDefaults() { const f = fresh(); for (const k in f) data[k] = data[k] || f[k]; }
+// ===== 11. ACCOUNTS =====
+const fresh = () => ({ marks: [], targets: {}, study: [], exams: [], tasks: [], goal: 0, notes: [], me: {}, files: [], doubts: [], events: [], flashcards: [] });
+function fillDefaults() { const f = fresh(); for (const k in f) if (data[k] == null) data[k] = f[k]; }
 const users = () => { try { return JSON.parse(localStorage.getItem("marksUsers")) || {}; } catch (e) { return {}; } };
-// Passwords are never stored as typed: we keep a SHA-256 fingerprint (hash) instead
 const hash = async s => {
   try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
   catch (e) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return "x" + h; }
@@ -637,19 +629,18 @@ $("themeBtn").onclick = () => {
   const t = curTheme() === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem("marksTheme", t); } catch (e) {}
-  updThemeBtn(); render(); // redraw so the charts pick up the new colors
+  updThemeBtn(); render();
 };
 async function boot() {
   try { const t = localStorage.getItem("marksTheme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   updThemeBtn();
-  if (localStorage.getItem('marksCloud') === '1' && await initCloud()) return; // cloud only if the student chose it
+  if (localStorage.getItem('marksCloud') === '1' && await initCloud()) return;
   let e = null; try { e = localStorage.getItem("marksSession"); } catch (x) {}
   const us = users();
   if (e && us[e]) { loadUserData(e); enter(e, us[e].name); } else render();
 }
 
 // ===== 13. OUT-OF MARKS, XP =====
-// Typing a test name that already exists fills in its total; change it to override for this subject only
 $('test').onchange = () => { const m = data.marks.find(x => x.test.toLowerCase() === $('test').value.trim().toLowerCase() && x.max); if (m) $('outOf').value = m.max; };
 function doneExam(id) { const e = data.exams.find(x => x.id === id); e.done = !e.done; save(); render(); }
 function progressFlags() {
@@ -695,7 +686,7 @@ function drawTestWise(st) {
   $('report').insertAdjacentHTML('beforeend', h);
 }
 
-// ===== 15. MANTRAS (read aloud with the device voice) =====
+// ===== 15. MANTRAS =====
 const MANTRAS = {
   'Christian': [['I can do all things through Christ who strengthens me.', 'Philippians 4:13'], ['If any of you lacks wisdom, ask God, who gives generously.', 'James 1:5'], ['Trust in the Lord with all your heart.', 'Proverbs 3:5']],
   'Muslim': [['Rabbi zidni ilma. My Lord, increase me in knowledge.', 'Quran 20:114'], ['Bismillah. In the name of Allah, the Most Merciful.', 'Before starting'], ['Allahumma infa’ni bima ’allamtani. O Allah, benefit me with what You have taught me.', 'Dua for learning']],
@@ -719,16 +710,16 @@ $('mPlay').onclick = () => {
   const v = speechSynthesis.getVoices(), i = +$('mVoice').value, u = new SpeechSynthesisUtterance(curMantra().t);
   const pick = i >= 0 ? v[i] : v[Math.floor(Math.random() * v.length)];
   if (pick) u.voice = pick;
-  u.pitch = 0.6; u.rate = 0.85; // low pitch and slower speed = deep, bold sound
+  u.pitch = 0.6; u.rate = 0.85;
   speechSynthesis.speak(u);
 };
 $('mStop').onclick = () => window.speechSynthesis && speechSynthesis.cancel();
 
-// ===== 16. NOTES (subject-wise, with photos) =====
+// ===== 16. NOTES =====
 let noteSub = null;
 function openSub(s) { noteSub = s; drawNotes(); }
 function delNote(id) { data.notes = data.notes.filter(n => n.id !== id); save(); drawNotes(); }
-const shrink = file => new Promise(res => { // shrink photos so they fit in browser storage
+const shrink = file => new Promise(res => {
   const r = new FileReader();
   r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.6)); }; im.src = r.result; };
   r.readAsDataURL(file);
@@ -741,7 +732,6 @@ $('nSave').onclick = async () => {
   const title = $('nTitle').value.trim(), text = $('nText').value.trim(), files = [...$('nFile').files];
   if (!title && !text && !files.length) { alert('Write something or add a photo.'); return; }
   let imgs = await Promise.all(files.map(shrink));
-  // Hosted app: photos go to cloud storage and we keep only their links
   try { if (window.claude) { const as = await claude.use('assets'); if (as) imgs = await Promise.all(imgs.map(async d => (await as.upload(await (await fetch(d)).blob())).url)); } } catch (e) {}
   data.notes.push({ id: Date.now(), subject: noteSub, title: title || 'Note', text, imgs, date: dayKey(new Date()) });
   $('nTitle').value = $('nText').value = $('nFile').value = ''; save(); drawNotes();
@@ -768,14 +758,13 @@ $('skBtn').onclick = () => { const n = $('skName').value.trim(); if (!n) return;
 function delSkill(i) { data.me.skills.splice(i, 1); save(); render(); }
 function drawMe(st) {
   const me = data.me, sk = SKINS[me.skin || 'cyber'], ints = (me.interests || '').split(',').map(x => x.trim()).filter(Boolean);
-  document.documentElement.style.setProperty('--accent', sk[1]); // theme colour for the whole app
+  document.documentElement.style.setProperty('--accent', sk[1]);
   $('meName').value = me.name || ''; $('meCls').value = me.cls || ''; $('meMotto').value = me.motto || ''; $('meInt').value = me.interests || '';
   $('meAva').value = me.avatar || AVATARS[0]; $('meSkin').value = me.skin || 'cyber'; $('meShow').checked = !!me.showMarks;
   $('meCard').innerHTML = `<div style='background:linear-gradient(135deg,${sk[2]},${sk[1]});color:#fff;border-radius:14px;padding:16px'>
     <div style='font-size:3rem'>${me.avatar || AVATARS[0]}</div><b style='font-size:1.3rem'>${me.name || (user ? user.name : 'Your name')}</b><br>
     <small>Student Identity · ${me.cls || 'Class'} · ${sk[0]}</small><p style='margin:10px 0'>“${me.motto || 'Add your motto'}”</p>
     <small>${ints.length ? 'Interests: ' + ints.join(', ') : ''}</small><br><small>XP ${xpInfo().total}${me.showMarks && st.length ? ' · Average ' + avg(data.marks.map(m => m.score)).toFixed(0) + '%' : ''}</small></div>`;
-  // Universe: each subject is a planet (bigger = higher average), each skill is a star, stars are joined into a constellation
   const skills = me.skills || [];
   const pl = st.map((s, i) => { const a = i / st.length * 6.283 + 0.5, x = 160 + 105 * Math.cos(a), y = 135 + 60 * Math.sin(a);
     return `<circle cx='${x}' cy='${y}' r='${6 + s.avg / 100 * 12}' fill='hsl(${i * 70 + 20},70%,60%)'/><text x='${x}' y='${y + 24}' fill='#cfe' font-size='9' text-anchor='middle'>${s.name}</text>`; }).join('');
@@ -790,26 +779,24 @@ function drawExtra(st) {
   drawNotes(); drawMe(st); drawFiles(); drawDoubts();
 }
 
-// ===== 18. CLOUD: real sign-in, database, AI and file storage (hosted app only) =====
+// ===== 18. CLOUD & DOWNLOAD HELPERS =====
 let cloud = null, lastV = '', saveT;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const setSync = t => { const el = $('syncInfo'); if (el) el.textContent = t; };
 
 async function initCloud() {
   try {
-    if (!window.claude) return false; // downloaded copy: stay on local storage
+    if (!window.claude) return false;
     const [u, db] = await Promise.all([claude.use('user'), claude.use('db')]);
     if (!u || !db) return false;
     const id = await u.id(), me = await u.me();
-    cloud = { ref: db.doc('data/users/' + id + '/main') }; // private document, one per student
+    cloud = { ref: db.doc('data/users/' + id + '/main') };
     const snap = await cloud.ref.get();
     if (snap.exists && snap.data().v) { lastV = snap.data().v; data = JSON.parse(lastV); }
-    else { try { data = JSON.parse(localStorage.getItem('marksData') || 'null') || fresh(); } catch (e) { data = fresh(); } } // first visit: bring local data over
+    else { try { data = JSON.parse(localStorage.getItem('marksData') || 'null') || fresh(); } catch (e) { data = fresh(); } }
     fillDefaults();
     enter(id, (me && me.name) || 'Student');
-    // (logout button stays visible so students can switch accounts)
     setSync('Synced to your cloud database');
-    // Live sync: when another device saves, this one updates
     cloud.ref.onSnapshot(s => {
       if (!s.exists || s.metadata.hasPendingWrites) return;
       const v = s.data().v; if (!v || v === lastV) return;
@@ -821,11 +808,11 @@ async function initCloud() {
 
 function cloudSave() {
   if (!cloud) return;
-  clearTimeout(saveT); // wait 0.8s so quick edits become one write
+  clearTimeout(saveT);
   saveT = setTimeout(async () => {
     try {
       const d = JSON.parse(JSON.stringify(data));
-      d.notes.forEach(n => n.imgs = n.imgs.filter(i => !i.startsWith('data:'))); // big local-only photos stay on this device
+      d.notes.forEach(n => n.imgs = n.imgs.filter(i => !i.startsWith('data:')));
       lastV = JSON.stringify(d);
       await cloud.ref.set({ v: lastV });
       setSync('Saved to cloud');
@@ -833,7 +820,6 @@ function cloudSave() {
   }, 800);
 }
 
-// AI: turn note photos and text into neat study notes
 async function aiClean(id) {
   const n = data.notes.find(x => x.id === id);
   try {
@@ -845,42 +831,127 @@ async function aiClean(id) {
   } catch (e) { alert('Could not clean up the notes: ' + (e.message || 'please try again')); }
 }
 
-// Save a file: hosted app uses the downloads capability, a downloaded copy uses a normal link
 async function saveFile(name, txt, type) {
   try { const d = window.claude && await claude.use('downloads'); if (d) { await d.save({ filename: name, data: txt }); return; } } catch (e) {}
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); } catch (e) {}
 }
 $('nDl').onclick = () => saveFile(noteSub + '-notes.txt', data.notes.filter(n => n.subject === noteSub).map(n => n.title + '\n' + (n.clean || n.text)).join('\n\n----\n\n'), 'text/plain');
 
-// ===== 19. FILES: upload to cloud storage, list kept in the database =====
-async function assetsApi() { try { return window.claude ? await claude.use('assets') : null; } catch (e) { return null; } }
-$('fBtn').onclick = async () => {
-  const sub = $('fSub').value.trim(), files = [...$('fFile').files];
-  if (!sub || !files.length) { alert('Enter a subject and choose files.'); return; }
-  const as = await assetsApi();
-  if (!as) { alert('File upload works only in the hosted app, when you are signed in.'); return; }
-  $('fBtn').disabled = true;
-  for (const f of files) {
-    try { const r = await as.upload(f); data.files.push({ id: r.id, name: f.name, subject: sub, url: r.url, size: f.size, date: dayKey(new Date()) }); }
-    catch (e) { alert(f.name + ' could not be uploaded. Allowed: images, PDF, text, CSV and video up to 20 MB.'); }
-  }
-  $('fBtn').disabled = false; $('fFile').value = ''; save(); drawFiles();
-};
-async function delFile(id) {
-  try { const as = await assetsApi(); if (as) await as.delete(id); } catch (e) {}
-  data.files = data.files.filter(f => f.id !== id); save(); drawFiles();
+// ===== 19. FILES: Local-first IndexedDB storage (works on every computer) =====
+const FILE_DB_NAME = "MarksTrackerFilesDB";
+const FILE_STORE = "files";
+const localBlobUrls = new Map();
+
+function openFileDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error("IndexedDB not supported")); return; }
+    const req = indexedDB.open(FILE_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(FILE_STORE)) {
+        req.result.createObjectStore(FILE_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
+
+async function getAllLocalFiles() {
+  const db = await openFileDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, "readonly");
+    const req = tx.objectStore(FILE_STORE).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function clearLocalBlobUrls() {
+  for (const url of localBlobUrls.values()) {
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }
+  localBlobUrls.clear();
+}
+
+$('fBtn').onclick = async () => {
+  const sub = $('fSub').value.trim() || "General";
+  const files = [...$('fFile').files];
+  if (!files.length) { alert("Choose at least one file or image first."); return; }
+
+  $('fBtn').disabled = true;
+  try {
+    const db = await openFileDB();
+    for (const f of files) {
+      const id = Date.now() + Math.random();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, "readwrite");
+        tx.objectStore(FILE_STORE).put({
+          id,
+          subject: sub,
+          name: f.name,
+          type: f.type || "application/octet-stream",
+          size: f.size,
+          date: dayKey(new Date()),
+          blob: f
+        });
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    $('fFile').value = '';
+    await drawFiles();
+  } catch (e) {
+    alert("Could not save file locally: " + (e.message || "browser storage error"));
+  } finally {
+    $('fBtn').disabled = false;
+  }
+};
+
+async function delFile(id) {
+  try {
+    const db = await openFileDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(FILE_STORE, "readwrite");
+      tx.objectStore(FILE_STORE).delete(Number(id));
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+  await drawFiles();
+}
+
 $('fSearch').oninput = () => drawFiles();
-function drawFiles() {
-  $('fNote').textContent = window.claude ? 'Files are stored in this app’s cloud storage and may be visible to other people who use the app, so do not upload private documents. Allowed: images, PDF, text, CSV, video, up to 20 MB each.' : 'File upload works only in the hosted app.';
-  const q = $('fSearch').value.trim().toLowerCase(), l = data.files.filter(f => (f.name + f.subject).toLowerCase().includes(q));
-  const subs = [...new Set(l.map(f => f.subject))];
-  $('fList').innerHTML = subs.length ? subs.map(s => `<h3 style='margin:12px 0 6px'>${esc(s)}</h3>` + l.filter(f => f.subject === s).map(f =>
-    `<div class='row' style='align-items:center;margin-bottom:6px'><a href='${esc(f.url)}' target='_blank' rel='noopener' style='flex:1 1 160px;color:var(--accent)'>${esc(f.name)}</a><small>${(f.size / 1024).toFixed(0)} KB, ${f.date}</small><button class='x' data-id='${esc(f.id)}' onclick='delFile(this.dataset.id)'>Delete</button></div>`).join('')).join('') : `<p class='empty'>No files yet.</p>`;
+
+async function drawFiles() {
+  if (!$('fNote') || !$('fList')) return;
+  $('fNote').textContent = "Files and images are saved directly in this browser using IndexedDB—works offline and locally on any computer.";
+  const q = $('fSearch').value.trim().toLowerCase();
+  clearLocalBlobUrls();
+
+  let all = [];
+  try { all = await getAllLocalFiles(); } catch (e) { all = []; }
+
+  const list = all.filter(f => !q || (f.name + " " + (f.subject || "")).toLowerCase().includes(q));
+  const subs = [...new Set(list.map(f => f.subject || "General"))];
+
+  $('fList').innerHTML = subs.length ? subs.map(s =>
+    `<h3 style='margin:12px 0 6px'>${esc(s)}</h3>` +
+    list.filter(f => (f.subject || "General") === s).map(f => {
+      const blobUrl = URL.createObjectURL(f.blob);
+      localBlobUrls.set(f.id, blobUrl);
+      const isImg = (f.type || "").startsWith("image/");
+      const preview = isImg
+        ? `<a href='${blobUrl}' target='_blank' rel='noopener'><img src='${blobUrl}' alt='${esc(f.name)}' style='height:42px;border-radius:6px;vertical-align:middle'></a>`
+        : `<a href='${blobUrl}' download='${esc(f.name)}' style='color:var(--accent)'>Open / Download</a>`;
+      return `<div class='row' style='align-items:center;margin-bottom:8px;gap:10px'>` +
+        `<span style='flex:1 1 160px'><b>${esc(f.name)}</b> <small class='empty'>(${Math.max(1, Math.round((f.size || 0) / 1024))} KB, ${esc(f.date || "")})</small></span>` +
+        `${preview}` +
+        `<button class='x' onclick='delFile(${f.id})'>Delete</button></div>`;
+    }).join('')
+  ).join('') : `<p class='empty'>No files uploaded yet.</p>`;
 }
 
 // ===== 20. DOUBTS: Shared backend AI tutor =====
-
 $("dAsk").onclick = async () => {
   const q = $("dQ").value.trim();
   const sub = $("dSub").value.trim() || "General";
@@ -932,7 +1003,6 @@ function drawDoubts() {
     : `<p class='empty'>No doubts asked yet.</p>`;
 }
 
-// Cloud sync is optional: the normal login is the email and password screen
 if (window.claude) $('aCloud').style.display = 'block';
 $('aCloud').onclick = async () => {
   if (await initCloud()) { try { localStorage.setItem('marksCloud', '1'); } catch (e) {} }
@@ -940,17 +1010,17 @@ $('aCloud').onclick = async () => {
 };
 
 // ===== 6. TABS: show one page at a time, tap or swipe to switch =====
-const tabIds = ["add", "overview", "subjects", "study", "plan", "boost", "mantra", "notes", "files", "doubt", "me", "tools", "marks"];
+const tabIds = ["add", "overview", "subjects", "study", "plan", "boost", "mantra", "notes", "files", "doubt", "me", "tools", "marks", "calendar", "flashcards"];
 function showTab(t) {
   document.querySelectorAll(".tab").forEach(e => e.classList.toggle("on", e.id === "tab-" + t));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
-  render(); // redraw so charts get the right size once visible
-  document.querySelector("#tabs .on").scrollIntoView({ inline: "center", block: "nearest" });
+  render();
+  const activeBtn = document.querySelector("#tabs .on");
+  if (activeBtn) activeBtn.scrollIntoView({ inline: "center", block: "nearest" });
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
 
-// Swipe: compare where the finger started and ended
 let x0 = null;
 document.addEventListener("touchstart", e => { x0 = e.target.closest(".scroll") ? null : e.touches[0].clientX; });
 document.addEventListener("touchend", e => {
@@ -962,13 +1032,7 @@ document.addEventListener("touchend", e => {
   if (next >= 0 && next < tabIds.length) showTab(tabIds[next]);
 });
 
-$("sDate").value = new Date().toISOString().slice(0, 10);
-$("date").value = new Date().toISOString().slice(0, 10);
-boot();
-  // ===== CALENDAR & FLASHCARDS =====
-data.events = data.events || [];
-data.flashcards = data.flashcards || [];
-
+// ===== 21. CALENDAR & FLASHCARDS =====
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 let selectedCalDate = new Date().toISOString().slice(0, 10);
@@ -1034,7 +1098,7 @@ function renderCalendar() {
   const dayItems = items.filter(it => it.date === selectedCalDate);
   $("calEvents").innerHTML = `<h3>Items on ${selectedCalDate}</h3>` + (dayItems.length
     ? dayItems.map(it => `<div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
-        <span><b>[${it.type}]</b> ${it.title}</span>
+        <span><b>[${esc(it.type)}]</b> ${esc(it.title)}</span>
         ${it.builtin ? `<span class="sub" style="margin:0">From Plan</span>` : `<button class="x" onclick="delCalEvent(${it.id})">Delete</button>`}
       </div>`).join("")
     : `<p class="empty">No events or exams on ${selectedCalDate}.</p>`);
@@ -1098,7 +1162,7 @@ function syncFlashcardFilter() {
     ...(data.flashcards || []).map(c => c.subject)
   ].filter(Boolean))];
   $("fcFilter").innerHTML = `<option value="ALL">All subjects</option>` +
-    subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+    subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
   if ([...$("fcFilter").options].some(o => o.value === prev)) {
     $("fcFilter").value = prev;
   }
@@ -1120,8 +1184,8 @@ function renderFlashcards() {
   const card = cards[fcIndex];
   $("fcCount").textContent = `Card ${fcIndex + 1} of ${cards.length}`;
   $("fcStage").innerHTML = `<div onclick="flipCurrentCard()" style="cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)">
-    <div class="sub" style="margin:0 0 8px">${card.subject || "General"} · ${fcFlipped ? "Back (Answer)" : "Front (Question)"}</div>
-    <div style="font-size:1.25rem;font-weight:600">${fcFlipped ? card.back : card.front}</div>
+    <div class="sub" style="margin:0 0 8px">${esc(card.subject || "General")} · ${fcFlipped ? "Back (Answer)" : "Front (Question)"}</div>
+    <div style="font-size:1.25rem;font-weight:600">${esc(fcFlipped ? card.back : card.front)}</div>
   </div>`;
 }
 
@@ -1162,7 +1226,10 @@ if ($("fcDel")) {
   };
 }
 
+$("sDate").value = new Date().toISOString().slice(0, 10);
+$("date").value = new Date().toISOString().slice(0, 10);
 if ($("cDate") && !$("cDate").value) $("cDate").value = selectedCalDate;
+boot();
 renderCalendar();
 renderFlashcards();
 </script>
