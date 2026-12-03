@@ -49,11 +49,11 @@ canvas{max-width:100%}
 <button id="authBtn">Log in</button><p class="sub" id="aMsg" style="color:var(--bad)"></p>
 <button id="aSwitch" style="background:none;color:var(--accent);padding:0;text-align:left">New here? Create an account</button>
 <button id="aCloud" style="display:none;background:none;color:var(--accent);padding:0;text-align:left">Optional: use cloud sync</button>
-<p class="sub">Accounts are saved on this device only.</p></div></div>
+<p class="sub">Accounts are saved on this device only.</p></div></div></div>
 <main>
-<div class="row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap"><img src="logo.png" alt="Smart Mark Tracker" style="height:40px; border-radius:8px;"><h1>Marks Tracker</h1><div class="row" style="flex:0 0 auto;flex-wrap:nowrap"><button id="themeBtn">Dark mode</button><button id="outBtn" style="display:none">Log out</button></div></div>
+<div class="row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap"><div class="row" style="align-items:center;gap:10px;flex:0 0 auto;flex-wrap:nowrap"><img src="logo.png" alt="Smart Mark Tracker" style="height:40px;border-radius:8px;flex:none"><h1 style="margin:0">Marks Tracker</h1></div><div class="row" style="flex:0 0 auto;flex-wrap:nowrap"><button id="themeBtn">Dark mode</button><button id="outBtn" style="display:none">Log out</button></div></div>
 <p class="sub">Add your marks, set targets, and see where you stand. Swipe sideways or tap a tab.</p>
-<nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button><nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button><button data-t="calendar">Calendar</button><button data-t="flashcards">Flashcards</button></nav>
+<nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button><button data-t="calendar">Calendar</button><button data-t="flashcards">Flashcards</button></nav>
 
 <div class="tab on" id="tab-add">
 <section>
@@ -160,7 +160,8 @@ canvas{max-width:100%}
 <div class="row" style="margin-top:8px"><input id="skName" placeholder="Skill (e.g. Coding)"><input id="skProof" placeholder="Proof (project, certificate)"><button id="skBtn">Add star</button></div><div id="skList" style="margin-top:8px"></div></section></div>
 <div class="tab" id="tab-marks">
 <section><h2>All marks</h2><div class="scroll" id="list"></div></section>
-  <div class="tab" id="tab-calendar">
+</div>
+<div class="tab" id="tab-calendar">
 <section>
 <h2>Academic calendar</h2>
 <div class="row">
@@ -202,7 +203,6 @@ canvas{max-width:100%}
 <button type="button" class="x" id="fcDel">Delete card</button>
 </div>
 </section>
-</div>
 </div>
 </main>
 
