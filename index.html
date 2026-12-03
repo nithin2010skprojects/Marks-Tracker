@@ -53,7 +53,7 @@ canvas{max-width:100%}
 <main>
 <div class="row" style="align-items:center;justify-content:space-between;flex-wrap:nowrap"><img src="logo.png" alt="Smart Mark Tracker" style="height:40px; border-radius:8px;"><h1>Marks Tracker</h1><div class="row" style="flex:0 0 auto;flex-wrap:nowrap"><button id="themeBtn">Dark mode</button><button id="outBtn" style="display:none">Log out</button></div></div>
 <p class="sub">Add your marks, set targets, and see where you stand. Swipe sideways or tap a tab.</p>
-<nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button></nav>
+<nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button><nav class="tabs" id="tabs"><button data-t="add" class="on">Add</button><button data-t="overview">Overview</button><button data-t="subjects">Subjects</button><button data-t="study">Study</button><button data-t="plan">Plan</button><button data-t="boost">Boost</button><button data-t="mantra">Mantras</button><button data-t="notes">Notes</button><button data-t="files">Files</button><button data-t="doubt">Doubts</button><button data-t="me">Me</button><button data-t="tools">Tools</button><button data-t="marks">Marks</button><button data-t="calendar">Calendar</button><button data-t="flashcards">Flashcards</button></nav></nav>
 
 <div class="tab on" id="tab-add">
 <section>
@@ -160,6 +160,49 @@ canvas{max-width:100%}
 <div class="row" style="margin-top:8px"><input id="skName" placeholder="Skill (e.g. Coding)"><input id="skProof" placeholder="Proof (project, certificate)"><button id="skBtn">Add star</button></div><div id="skList" style="margin-top:8px"></div></section></div>
 <div class="tab" id="tab-marks">
 <section><h2>All marks</h2><div class="scroll" id="list"></div></section>
+  <div class="tab" id="tab-calendar">
+<section>
+<h2>Academic calendar</h2>
+<div class="row">
+<input id="cTitle" placeholder="Event or test title (e.g. Physics Lab)">
+<input id="cDate" type="date">
+<select id="cType"><option value="Exam">Exam</option><option value="Study">Study</option><option value="Deadline">Deadline</option></select>
+<button id="cBtn">Add event</button>
+</div>
+<div class="row" style="margin-top:10px;align-items:center;justify-content:space-between">
+<button type="button" id="cPrev">Previous month</button>
+<b id="cMonthLabel"></b>
+<button type="button" id="cNext">Next month</button>
+</div>
+<div class="scroll" id="calGrid" style="margin-top:10px"></div>
+<div id="calEvents" style="margin-top:12px"></div>
+</section>
+</div>
+<div class="tab" id="tab-flashcards">
+<section>
+<h2>Create a flashcard</h2>
+<div class="row">
+<input id="fcSub" placeholder="Subject (e.g. Maths)" list="subjList">
+<input id="fcFront" placeholder="Front (question or term)">
+<input id="fcBack" placeholder="Back (answer or formula)">
+<button id="fcAdd">Add card</button>
+</div>
+</section>
+<section>
+<h2>Study flashcards</h2>
+<div class="row" style="align-items:center;justify-content:space-between">
+<select id="fcFilter" style="max-width:220px"><option value="ALL">All subjects</option></select>
+<span class="sub" id="fcCount" style="margin:0"></span>
+</div>
+<div id="fcStage" style="margin-top:12px"></div>
+<div class="row" style="margin-top:10px">
+<button type="button" id="fcFlip">Flip card</button>
+<button type="button" id="fcPrev">Previous</button>
+<button type="button" id="fcNext">Next</button>
+<button type="button" class="x" id="fcDel">Delete card</button>
+</div>
+</section>
+</div>
 </div>
 </main>
 
@@ -922,6 +965,206 @@ document.addEventListener("touchend", e => {
 $("sDate").value = new Date().toISOString().slice(0, 10);
 $("date").value = new Date().toISOString().slice(0, 10);
 boot();
+  // ===== CALENDAR & FLASHCARDS =====
+data.events = data.events || [];
+data.flashcards = data.flashcards || [];
+
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedCalDate = new Date().toISOString().slice(0, 10);
+let fcIndex = 0;
+let fcFlipped = false;
+
+function formatMonthKey(y, m) {
+  return `${y}-${String(m + 1).padStart(2, "0")}`;
+}
+
+function getAllCalendarItems() {
+  const examItems = (data.exams || []).map(e => ({
+    id: "exam-" + e.id,
+    title: e.subject + " Exam",
+    date: e.date,
+    type: "Exam",
+    builtin: true
+  }));
+  const customItems = (data.events || []).map(ev => ({
+    ...ev,
+    builtin: false
+  }));
+  return [...examItems, ...customItems].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+}
+
+function renderCalendar() {
+  if (!$("calGrid")) return;
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const monthPrefix = formatMonthKey(calYear, calMonth);
+  const items = getAllCalendarItems();
+
+  $("cMonthLabel").textContent = new Date(calYear, calMonth, 1).toLocaleDateString(undefined, {
+    month: "long",
+    year: "numeric"
+  });
+
+  const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let html = `<table><tr>${daysOfWeek.map(d => `<th>${d}</th>`).join("")}</tr><tr>`;
+
+  for (let i = 0; i < firstDay; i++) {
+    html += `<td></td>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cellIndex = firstDay + day - 1;
+    if (cellIndex > 0 && cellIndex % 7 === 0) html += `</tr><tr>`;
+    const dateStr = `${monthPrefix}-${String(day).padStart(2, "0")}`;
+    const count = items.filter(it => it.date === dateStr).length;
+    const isSel = dateStr === selectedCalDate;
+    html += `<td style="cursor:pointer;${isSel ? "background:var(--accent);color:var(--bg);border-radius:6px;font-weight:700" : ""}" onclick="selectCalDay('${dateStr}')">
+      ${day}${count ? `<br><small>${count} item${count > 1 ? "s" : ""}</small>` : ""}
+    </td>`;
+  }
+
+  const trailing = (firstDay + daysInMonth) % 7;
+  if (trailing > 0) {
+    for (let i = trailing; i < 7; i++) html += `<td></td>`;
+  }
+  html += `</tr></table>`;
+  $("calGrid").innerHTML = html;
+
+  const dayItems = items.filter(it => it.date === selectedCalDate);
+  $("calEvents").innerHTML = `<h3>Items on ${selectedCalDate}</h3>` + (dayItems.length
+    ? dayItems.map(it => `<div class="row" style="align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span><b>[${it.type}]</b> ${it.title}</span>
+        ${it.builtin ? `<span class="sub" style="margin:0">From Plan</span>` : `<button class="x" onclick="delCalEvent(${it.id})">Delete</button>`}
+      </div>`).join("")
+    : `<p class="empty">No events or exams on ${selectedCalDate}.</p>`);
+}
+
+function selectCalDay(dateStr) {
+  selectedCalDate = dateStr;
+  if ($("cDate")) $("cDate").value = dateStr;
+  renderCalendar();
+}
+
+function delCalEvent(id) {
+  data.events = (data.events || []).filter(ev => ev.id !== id);
+  save();
+  renderCalendar();
+}
+
+if ($("cBtn")) {
+  $("cBtn").onclick = () => {
+    const title = $("cTitle").value.trim();
+    const date = $("cDate").value || selectedCalDate;
+    const type = $("cType").value || "Study";
+    if (!title || !date) { alert("Enter an event title and date."); return; }
+    data.events.push({ id: Date.now(), title, date, type });
+    selectedCalDate = date;
+    const parts = date.split("-");
+    calYear = parseInt(parts[0], 10);
+    calMonth = parseInt(parts[1], 10) - 1;
+    $("cTitle").value = "";
+    save();
+    renderCalendar();
+  };
+}
+
+if ($("cPrev")) {
+  $("cPrev").onclick = () => {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  };
+}
+
+if ($("cNext")) {
+  $("cNext").onclick = () => {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  };
+}
+
+function getFilteredFlashcards() {
+  const filter = $("fcFilter")?.value || "ALL";
+  return (data.flashcards || []).filter(c => filter === "ALL" || c.subject === filter);
+}
+
+function syncFlashcardFilter() {
+  if (!$("fcFilter")) return;
+  const prev = $("fcFilter").value;
+  const subjects = [...new Set([
+    ...(data.marks || []).map(m => m.subject),
+    ...(data.flashcards || []).map(c => c.subject)
+  ].filter(Boolean))];
+  $("fcFilter").innerHTML = `<option value="ALL">All subjects</option>` +
+    subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+  if ([...$("fcFilter").options].some(o => o.value === prev)) {
+    $("fcFilter").value = prev;
+  }
+}
+
+function renderFlashcards() {
+  if (!$("fcStage")) return;
+  syncFlashcardFilter();
+  const cards = getFilteredFlashcards();
+  if (!cards.length) {
+    fcIndex = 0;
+    fcFlipped = false;
+    $("fcCount").textContent = "0 cards";
+    $("fcStage").innerHTML = `<p class="empty">No flashcards yet. Add one above to start revising.</p>`;
+    return;
+  }
+  if (fcIndex >= cards.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = cards.length - 1;
+  const card = cards[fcIndex];
+  $("fcCount").textContent = `Card ${fcIndex + 1} of ${cards.length}`;
+  $("fcStage").innerHTML = `<div onclick="flipCurrentCard()" style="cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)">
+    <div class="sub" style="margin:0 0 8px">${card.subject || "General"} · ${fcFlipped ? "Back (Answer)" : "Front (Question)"}</div>
+    <div style="font-size:1.25rem;font-weight:600">${fcFlipped ? card.back : card.front}</div>
+  </div>`;
+}
+
+function flipCurrentCard() {
+  fcFlipped = !fcFlipped;
+  renderFlashcards();
+}
+
+if ($("fcAdd")) {
+  $("fcAdd").onclick = () => {
+    const subject = $("fcSub").value.trim() || "General";
+    const front = $("fcFront").value.trim();
+    const back = $("fcBack").value.trim();
+    if (!front || !back) { alert("Enter both the front and back of the flashcard."); return; }
+    data.flashcards.push({ id: Date.now(), subject, front, back });
+    $("fcFront").value = "";
+    $("fcBack").value = "";
+    fcIndex = getFilteredFlashcards().length - 1;
+    fcFlipped = false;
+    save();
+    renderFlashcards();
+  };
+}
+
+if ($("fcFlip")) $("fcFlip").onclick = flipCurrentCard;
+if ($("fcPrev")) $("fcPrev").onclick = () => { fcIndex--; fcFlipped = false; renderFlashcards(); };
+if ($("fcNext")) $("fcNext").onclick = () => { fcIndex++; fcFlipped = false; renderFlashcards(); };
+if ($("fcFilter")) $("fcFilter").onchange = () => { fcIndex = 0; fcFlipped = false; renderFlashcards(); };
+if ($("fcDel")) {
+  $("fcDel").onclick = () => {
+    const cards = getFilteredFlashcards();
+    if (!cards.length) return;
+    const targetId = cards[fcIndex].id;
+    data.flashcards = (data.flashcards || []).filter(c => c.id !== targetId);
+    fcFlipped = false;
+    save();
+    renderFlashcards();
+  };
+}
+
+if ($("cDate") && !$("cDate").value) $("cDate").value = selectedCalDate;
+renderCalendar();
+renderFlashcards();
 </script>
 </body>
 </html>
